@@ -1,0 +1,194 @@
+/*
+ * CÓDIGO CSS ADAPTADO AL DISEÑO DE PÁGINA SIMPLE
+ *
+ * NOTA: Usa esta sección para colocar las fuentes.
+ * Sustituye 'Nombre de Fuente Serif' y 'Nombre de Fuente Light'
+ * con los nombres reales de las fuentes que estás usando.
+ */
+:root {
+    /* 📌 TIPOGRAFÍAS RECOMENDADAS PARA SUSTITUIR:
+       - Para el titular: Alguna serif elegante como 'Playfair Display' o 'Lora' (Bold/Semi-Bold).
+       - Para el cuerpo: Una sans-serif limpia como 'Inter' o 'Roboto' (Light/Regular).
+    */
+    --font-headline: 'Nombre de Fuente Serif', serif;
+    --font-body: 'Nombre de Fuente Light', sans-serif;
+    
+    /* Variables de estilo */
+    --padding-sides: 6vw;
+    --color-text: #222; /* Negro muy oscuro para un look impreso */
+}
+
+/* ------------------- BASE Y RESET ------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: var(--font-body);
+    color: var(--color-text); 
+    line-height: 1.5;
+    background-color: white; /* Asegura un fondo limpio */
+}
+
+body {
+    /* El cuerpo contendrá todo y tendrá el padding general */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Asegura que ocupe toda la altura */
+    padding: 4vh var(--padding-sides);
+}
+
+
+/* ------------------- ENLACE DE FUENTES -------------------
+   Aquí tienes que asegurarte que has enlazado las fuentes en <head> o cargado tus fuentes locales.
+   Si usas fuentes locales (en public/fonts), el código se vería así:
+   @font-face {
+       font-family: 'Nombre de Fuente Serif';
+       src: url('/fonts/tu-fuente-serif.woff2') format('woff2');
+       font-weight: normal;
+       font-style: normal;
+   }
+*/
+
+
+/* ------------------- 1. HEADER (SUPERIOR) ------------------- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10vh;
+}
+
+/* Estilo del logo (Reemplaza con tu logo .svg real si puedes) */
+.logo {
+    font-size: 1rem;
+    line-height: 1.1;
+}
+
+.logo-text {
+    /* El nombre "Pulcro" */
+    font-weight: 500;
+}
+
+.logo-B {
+    /* Si el logo es solo texto, usa la fuente del titular */
+    font-family: var(--font-headline);
+    font-size: 1.5rem; 
+    font-weight: bold;
+    margin-right: 0.1em;
+}
+
+.logo-branding {
+    /* El texto "Branding" debajo */
+    font-size: 0.8rem;
+    font-weight: 300;
+    opacity: 0.7; 
+}
+
+.nav a {
+    text-decoration: none;
+    color: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+
+/* ------------------- 2. CONTENIDO PRINCIPAL (CENTRAL) ------------------- */
+.content {
+    flex-grow: 1; /* Esto hace que el main ocupe el espacio que queda */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra verticalmente el bloque de texto */
+    align-items: flex-start;
+    padding-bottom: 5vh; 
+}
+
+.convencidos {
+    font-family: var(--font-body); /* Fuente ligera */
+    font-weight: 300;
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+.headline {
+    font-family: var(--font-headline);
+    font-size: 4.8rem; 
+    font-weight: 400; 
+    line-height: 1.05;
+    letter-spacing: -0.05rem; 
+    margin-bottom: 5rem;
+}
+
+.estudio {
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    font-weight: 300;
+    align-self: flex-end; /* Alinea este texto a la derecha */
+}
+
+.estudio span {
+    font-style: italic; /* Para la palabra 'Orgullosamente' */
+}
+
+
+/* ------------------- 3. FOOTER (INFERIOR) ------------------- */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 0.8rem;
+    opacity: 0.8; 
+    padding-top: 4vh; 
+}
+
+.expertise p, .contact p {
+    line-height: 1.4;
+    font-weight: 300;
+}
+
+.expertise-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.info {
+    text-align: center;
+}
+
+.contact {
+    text-align: right;
+}
+
+
+/* ------------------- RESPONSIVE (Móvil) ------------------- */
+@media (max-width: 768px) {
+    .header {
+        margin-bottom: 5vh;
+    }
+    .headline {
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+    }
+    
+    .estudio {
+        font-size: 1rem;
+        align-self: flex-start; /* En móvil, alinea a la izquierda */
+        margin-top: 2rem;
+    }
+    
+    .footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2rem; 
+        margin-top: 5vh;
+    }
+    
+    .info, .contact {
+        text-align: left;
+    }
+}
